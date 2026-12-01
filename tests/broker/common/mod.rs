@@ -32,4 +32,5 @@ pub const ZENOH: RemoteBroker = RemoteBroker {
     port_offset: 200,
     register,
     new_crud_proxy: |manifest| Ok(Box::new(proxy(manifest)?)),
+    address: juiz_broker_suite::remote::host_port,
 };
