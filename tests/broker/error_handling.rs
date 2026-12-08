@@ -105,7 +105,7 @@ fn zenoh_timeout_and_frame_limit() -> JuizResult<()> {
                 .add_int_arg("ms", "ms", 0);
             let pf = process_factory_create(pm, slow)?;
             worker.store_mut().processes.register_factory("zenoh_slow", pf)?;
-            worker.create_process_ref(&ProcessManifest::new("zenoh_slow").name("slow0").use_memo(false))?;
+            worker.create_process(&ProcessManifest::new("zenoh_slow").name("slow0").use_memo(false))?;
         }
         let proxy = crate::common::proxy(&jvalue!({
             "name": broker_name,

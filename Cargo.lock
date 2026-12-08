@@ -826,7 +826,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1682,7 +1682,7 @@ dependencies = [
 [[package]]
 name = "juiz_broker_suite"
 version = "0.0.0"
-source = "git+https://github.com/OpenJUIZ/juiz?rev=9d419d73653852e83163557e966752bb71434308#9d419d73653852e83163557e966752bb71434308"
+source = "git+https://github.com/OpenJUIZ/juiz?rev=463ffb02d90fc410db64c26a80e0b778f5373938#463ffb02d90fc410db64c26a80e0b778f5373938"
 dependencies = [
  "juiz_core",
  "juiz_sdk",
@@ -1692,8 +1692,8 @@ dependencies = [
 
 [[package]]
 name = "juiz_core"
-version = "0.8.0"
-source = "git+https://github.com/OpenJUIZ/juiz?rev=9d419d73653852e83163557e966752bb71434308#9d419d73653852e83163557e966752bb71434308"
+version = "0.12.0"
+source = "git+https://github.com/OpenJUIZ/juiz?rev=463ffb02d90fc410db64c26a80e0b778f5373938#463ffb02d90fc410db64c26a80e0b778f5373938"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -1705,7 +1705,9 @@ dependencies = [
  "juiz_webui",
  "libc",
  "libloading",
+ "mopa",
  "opentelemetry",
+ "opentelemetry-appender-log",
  "opentelemetry-otlp",
  "opentelemetry_sdk",
  "pyo3",
@@ -1728,8 +1730,8 @@ dependencies = [
 
 [[package]]
 name = "juiz_idl"
-version = "0.8.0"
-source = "git+https://github.com/OpenJUIZ/juiz?rev=9d419d73653852e83163557e966752bb71434308#9d419d73653852e83163557e966752bb71434308"
+version = "0.12.0"
+source = "git+https://github.com/OpenJUIZ/juiz?rev=463ffb02d90fc410db64c26a80e0b778f5373938#463ffb02d90fc410db64c26a80e0b778f5373938"
 dependencies = [
  "base64 0.22.1",
  "clap",
@@ -1741,8 +1743,8 @@ dependencies = [
 
 [[package]]
 name = "juiz_macro"
-version = "0.8.0"
-source = "git+https://github.com/OpenJUIZ/juiz?rev=9d419d73653852e83163557e966752bb71434308#9d419d73653852e83163557e966752bb71434308"
+version = "0.12.0"
+source = "git+https://github.com/OpenJUIZ/juiz?rev=463ffb02d90fc410db64c26a80e0b778f5373938#463ffb02d90fc410db64c26a80e0b778f5373938"
 dependencies = [
  "anyhow",
  "litrs",
@@ -1754,8 +1756,8 @@ dependencies = [
 
 [[package]]
 name = "juiz_sdk"
-version = "0.8.0"
-source = "git+https://github.com/OpenJUIZ/juiz?rev=9d419d73653852e83163557e966752bb71434308#9d419d73653852e83163557e966752bb71434308"
+version = "0.12.0"
+source = "git+https://github.com/OpenJUIZ/juiz?rev=463ffb02d90fc410db64c26a80e0b778f5373938#463ffb02d90fc410db64c26a80e0b778f5373938"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -1774,8 +1776,8 @@ dependencies = [
 
 [[package]]
 name = "juiz_std_types"
-version = "0.8.0"
-source = "git+https://github.com/OpenJUIZ/juiz?rev=9d419d73653852e83163557e966752bb71434308#9d419d73653852e83163557e966752bb71434308"
+version = "0.12.0"
+source = "git+https://github.com/OpenJUIZ/juiz?rev=463ffb02d90fc410db64c26a80e0b778f5373938#463ffb02d90fc410db64c26a80e0b778f5373938"
 dependencies = [
  "juiz_idl",
  "juiz_sdk",
@@ -1783,8 +1785,8 @@ dependencies = [
 
 [[package]]
 name = "juiz_types"
-version = "0.8.0"
-source = "git+https://github.com/OpenJUIZ/juiz?rev=9d419d73653852e83163557e966752bb71434308#9d419d73653852e83163557e966752bb71434308"
+version = "0.12.0"
+source = "git+https://github.com/OpenJUIZ/juiz?rev=463ffb02d90fc410db64c26a80e0b778f5373938#463ffb02d90fc410db64c26a80e0b778f5373938"
 dependencies = [
  "base64 0.22.1",
  "regex",
@@ -1796,8 +1798,8 @@ dependencies = [
 
 [[package]]
 name = "juiz_webui"
-version = "0.8.0"
-source = "git+https://github.com/OpenJUIZ/juiz?rev=9d419d73653852e83163557e966752bb71434308#9d419d73653852e83163557e966752bb71434308"
+version = "0.12.0"
+source = "git+https://github.com/OpenJUIZ/juiz?rev=463ffb02d90fc410db64c26a80e0b778f5373938#463ffb02d90fc410db64c26a80e0b778f5373938"
 dependencies = [
  "rust-embed",
 ]
@@ -2183,6 +2185,16 @@ dependencies = [
  "js-sys",
  "pin-project-lite",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "opentelemetry-appender-log"
+version = "0.33.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d9474deaad8fa3a1e1dcd4d7338e0cabd32abf2a06ccdb7c4b6e7fd104470c7"
+dependencies = [
+ "log",
+ "opentelemetry",
 ]
 
 [[package]]
@@ -2711,7 +2723,7 @@ dependencies = [
  "quinn-udp",
  "rustc-hash",
  "rustls",
- "socket2 0.6.5",
+ "socket2 0.5.10",
  "thiserror 2.0.21",
  "tokio",
  "tracing",
@@ -2749,9 +2761,9 @@ dependencies = [
  "cfg_aliases 0.2.2",
  "libc",
  "once_cell",
- "socket2 0.6.5",
+ "socket2 0.5.10",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -4566,7 +4578,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
